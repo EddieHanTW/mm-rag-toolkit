@@ -159,3 +159,38 @@ class ImageRetriever:
         from ..indexing import FaissIndex
         self._index = FaissIndex.load(path)
         logger.info(f"Loaded image index from {path} ({len(self._index)} entries)")
+
+
+def batch_encode_images(retriever: ImageRetriever, image_paths, batch_size=16):
+    """
+    Encode images from disk in batches, handling load errors gracefully.
+
+    Returns:
+        (embeddings, valid_paths) — skips images that fail to open.
+    """
+    from PIL import Image
+    import numpy as np
+
+    valid_paths = []
+    all_embeds = []
+
+    for i in range(0, len(image_paths), batch_size):
+        batch_paths = image_paths[i:i+batch_size]
+        batch_images = []
+        batch_valid = []
+        for p in batch_paths:
+            try:
+                img = Image.open(p).convert("RGB")
+                batch_images.append(img)
+                batch_valid.append(p)
+            except Exception:
+                pass  # skip broken images
+
+        if batch_images:
+            embeds = retriever.encode_images(batch_images)
+            all_embeds.append(embeds)
+            valid_paths.extend(batch_valid)
+
+    if not all_embeds:
+        return np.zeros((0, retriever._index.dim if retriever._index else 768)), []
+    return np.concatenate(all_embeds, axis=0), valid_paths
