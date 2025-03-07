@@ -142,7 +142,7 @@ class HybridRetriever:
                 img_results = self.image_retriever.retrieve(query, k=fetch_k)
                 result_lists.append(img_results)
             except Exception as e:
-                logger.warning(f"Image retrieval failed: {e}")
+                logger.warning(f"Image retrieval failed (query='{query[:50]}'): {e}")
 
         if self.text_retriever is not None:
             try:
