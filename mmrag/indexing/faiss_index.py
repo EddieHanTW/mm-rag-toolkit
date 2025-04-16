@@ -160,3 +160,20 @@ class FaissIndex:
         with open(path / "metadata.pkl", "rb") as f:
             obj._metadata = pickle.load(f)
         return obj
+
+
+def merge_indices(index_a: FaissIndex, index_b: FaissIndex) -> FaissIndex:
+    """
+    Merge two FaissIndex objects into one.
+    Both must have the same dim and index_type.
+    """
+    assert index_a.dim == index_b.dim, "Dimension mismatch"
+    merged = FaissIndex(dim=index_a.dim, index_type=index_a.index_type)
+    # re-add all vectors from a
+    if len(index_a) > 0:
+        merged._index.add(index_a._index.reconstruct_n(0, len(index_a)))
+        merged._metadata.extend(index_a._metadata)
+    if len(index_b) > 0:
+        merged._index.add(index_b._index.reconstruct_n(0, len(index_b)))
+        merged._metadata.extend(index_b._metadata)
+    return merged
