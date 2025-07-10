@@ -63,7 +63,7 @@ class TextRetriever:
             texts,
             batch_size=batch_size,
             normalize_embeddings=self.normalize,
-            show_progress_bar=len(texts) > 100,
+            show_progress_bar=len(texts) > 100,  # show progress for large corpora
         )
         return np.array(embeddings, dtype=np.float32)
 
