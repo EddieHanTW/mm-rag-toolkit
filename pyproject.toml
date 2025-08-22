@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "mm-rag-toolkit"
+version = "0.2.1"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "faiss-cpu>=1.7",
+    "transformers>=4.36",
+    "torch>=2.0",
+    "Pillow>=9.0",
+]
+
+[project.optional-dependencies]
+full = ["sentence-transformers>=2.2", "accelerate>=0.25"]
+dev = ["pytest>=7.0"]
