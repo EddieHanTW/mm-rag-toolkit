@@ -49,3 +49,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# --- Alternative: save index to disk ---
+# retriever.save_index("my_index_dir/")
+# retriever2 = ImageRetriever(encoder_name="openai/clip-vit-base-patch32")
+# retriever2.load_index("my_index_dir/")
