@@ -163,3 +163,18 @@ def evaluate_generation(
         metrics["avg_faithfulness"] = float(np.mean(faith_scores))
 
     return metrics
+
+
+def compute_all_metrics(
+    retrieval_results=None,
+    predictions=None,
+    ground_truths=None,
+    contexts=None,
+) -> dict:
+    """Convenience function to compute both retrieval and generation metrics."""
+    out = {}
+    if retrieval_results is not None:
+        out.update(evaluate_retrieval(retrieval_results))
+    if predictions is not None and ground_truths is not None:
+        out.update(evaluate_generation(predictions, ground_truths, contexts))
+    return out
