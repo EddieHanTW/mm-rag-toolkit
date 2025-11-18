@@ -88,3 +88,9 @@ gen_metrics = evaluate_generation(predictions, ground_truths, contexts)
 ---
 
 *v0.2.1 — added hybrid retriever and generation eval*
+
+## Changelog
+
+- v0.2.1: Added FaissIndex to top-level exports, added `merge_indices` utility
+- v0.2.0: Added SigLIP support, multi-image context generation
+- v0.1.0: Initial release
