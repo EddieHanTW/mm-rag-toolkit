@@ -1,6 +1,6 @@
 # mm-rag-toolkit
 
-A small toolkit for building and evaluating multimodal retrieval-augmented generation (RAG) pipelines.
+A lightweight toolkit for building and evaluating multimodal retrieval-augmented generation (RAG) pipelines.
 
 Built this mostly for my own research — I kept rewriting the same retrieval/eval boilerplate for different projects, so I factored it out into something reusable.
 
