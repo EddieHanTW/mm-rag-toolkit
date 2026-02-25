@@ -60,3 +60,18 @@ class TestMetrics:
         from mmrag.eval.metrics import faithfulness_score
         score = faithfulness_score("the cat sat on the mat", "the cat sat on the mat", n_gram=2)
         assert score == pytest.approx(1.0)
+
+
+class TestGenerationMetrics:
+    def test_answer_f1(self):
+        from mmrag.eval.metrics import answer_f1
+        assert answer_f1("the cat", "the cat") == pytest.approx(1.0)
+        assert answer_f1("cat", "dog") == pytest.approx(0.0)
+        assert answer_f1("a large cat", "a cat") > 0
+
+    def test_evaluate_generation(self):
+        from mmrag.eval.metrics import evaluate_generation
+        preds = ["the cat sat", "yes it is"]
+        gts = ["the cat sat on the mat", "yes"]
+        result = evaluate_generation(preds, gts)
+        assert 0 < result["avg_f1"] <= 1.0
